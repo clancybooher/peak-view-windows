@@ -26,3 +26,9 @@ Clancy Master Style Guide v6.0
 master-style-guide-v6.0
 !robots.txt
 .wrangler/
+.playwright-mcp
+.playwright-mcp/**
+**/.playwright-mcp/**
+live-windows-mobile.png
+grok-site-check.command
+*.command
