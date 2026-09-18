@@ -159,7 +159,7 @@ function nav(active) {
 <nav class="nav scrolled" id="nav" aria-label="Main navigation">
   <div class="nav__inner">
     <a href="/" class="nav__logo" aria-label="Peak View Windows &amp; Doors - home">
-      <img src="/logo-light.png" alt="Peak View Windows &amp; Doors" width="76" height="76" class="nav__logo-img" />
+      <img src="/logo-light.png" alt="Peak View Windows &amp; Doors" width="56" height="56" class="nav__logo-full" />
     </a>
     <ul class="nav__links" role="list">
       <li><a href="/" class="${cls('home')}">Home</a></li>
@@ -173,7 +173,7 @@ function nav(active) {
       <a href="tel:${PHONE_HREF}" class="btn btn--nav-phone">${PHONE_DISPLAY}</a>
       <a href="/#contact" class="btn btn--primary">Free Quote</a>
     </div>
-    <a href="tel:${PHONE_HREF}" class="nav__mobile-phone" aria-label="Call Peak View Windows and Doors">${PHONE_DISPLAY}</a>
+    <a href="tel:${PHONE_HREF}" class="nav__mobile-phone" aria-label="Call Peak View Windows and Doors"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.2 14.7c-.4-.3-.9-.4-1.3-.2l-2.1 1c-.2.1-.4 0-.6-.1-1.2-.8-2.3-1.8-3.1-3.1-.1-.2-.1-.4 0-.6l1-2.1c.2-.4.1-.9-.2-1.3L7.4 5.3c-.4-.5-1.1-.6-1.6-.3L3.6 6.2c-.4.2-.6.7-.6 1.2 0 6.6 5.4 12 12 12 .5 0 .9-.2 1.2-.6l1.2-2.2c.3-.5.2-1.2-.3-1.6l-3-2.3z"/></svg></a>
     <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -389,7 +389,7 @@ ${post.faq.map(f => `      <div class="faq-item">
   }
   </script>${faqSchema}
 
-  <link rel="stylesheet" href="/styles.css?v=9" />
+  <link rel="stylesheet" href="/styles.css?v=10" />
   <link rel="icon" type="image/png" href="/logo.png" />
 </head>
 <body>
@@ -503,7 +503,7 @@ ${itemList}
   }
   </script>
 ` : ''}
-  <link rel="stylesheet" href="/styles.css?v=9" />
+  <link rel="stylesheet" href="/styles.css?v=10" />
   <link rel="icon" type="image/png" href="/logo.png" />
 </head>
 <body>
