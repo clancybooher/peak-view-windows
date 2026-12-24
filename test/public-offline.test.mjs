@@ -15,7 +15,11 @@ function visibleText(html) {
     .replace(/\s+/g, ' ')
     .trim();
 }
-const PUBLIC_HOSTS = ['peakvieworegon.com', 'www.peakvieworegon.com'];
+const PUBLIC_HOSTS = [
+  'peakvieworegon.com',
+  'www.peakvieworegon.com',
+  'peak-view-windows.clancybooher.workers.dev',
+];
 const PUBLIC_PATHS = [
   '/',
   '/windows',
@@ -100,7 +104,7 @@ test('portal.peakvieworegon.com passes through to assets', async () => {
   assert.deepEqual(calls, ['/']);
 });
 
-test('a workers.dev hostname passes through to assets', async () => {
+test('another workers.dev hostname passes through to assets', async () => {
   const { env, calls } = assetsEnv();
   const res = await worker.fetch(new Request('https://peak-view-windows.example.workers.dev/windows'), env);
   assert.equal(res.status, 200);
