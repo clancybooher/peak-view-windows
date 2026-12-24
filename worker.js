@@ -6,9 +6,35 @@
  *   npx wrangler deploy
  */
 
+// TEMPORARY public-site outage. To restore the site, revert the merge of PR #15
+// (or delete OFFLINE_HOSTS, publicSiteOffline(), the early return in fetch(),
+// netlify.toml and offline.html). The customer portal is a separate Worker.
+const OFFLINE_HOSTS = new Set([
+  'peakvieworegon.com',
+  'www.peakvieworegon.com',
+  'peak-view-windows.clancybooher.workers.dev',
+]);
+
+function publicSiteOffline() {
+  return new Response(
+    '<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Temporarily offline</title><p>Peak View Windows &amp; Doors is temporarily offline. Back soon.</p></html>',
+    {
+      status: 503,
+      headers: {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Retry-After': '172800',
+        'Cache-Control': 'no-store',
+        'X-Robots-Tag': 'noindex',
+      },
+    },
+  );
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    if (OFFLINE_HOSTS.has(url.hostname)) return publicSiteOffline();
 
     const scheme = (() => {
       const visitor = request.headers.get('cf-visitor');

@@ -1,0 +1,6 @@
+# TEMPORARY: keeps the Netlify copy of the site offline. Delete with offline.html to restore.
+[[redirects]]
+  from = "/*"
+  to = "/offline.html"
+  status = 503
+  force = true
